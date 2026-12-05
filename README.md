@@ -22,7 +22,7 @@ Skill 只有文字和参考文件，不含可执行程序。它能用哪些工�
 | `ai-cs-research` | AI／计算机科研：论文与引用核验、文献比较、实验设计与复现，以及证据驱动写作 | Work、Code |
 | `diagram` | 何时手写 SVG 学习卡片而非 Mermaid，配色、排版与渲染端校验 | Work、Code |
 | `document-reader-validation` | 文档面向明确读者时，核对读者能否据此理解事实或完成操作 | Work |
-| `frontend-design` | 为 Firefly 页面与插件 UI 设计布局、状态和交互，并核对实际渲染 | Work、Code |
+| `firefly-frontend-design` | 为 Firefly 页面与插件 UI 设计布局、状态和交互，并核对实际渲染 | Work、Code |
 | `general-learning` | 通用学习、例题与错因反馈、文档题库和组卷，以及现有作答面板的适配 | Work |
 | `jupyter-notebook` | 创建和编辑实验／教程 Notebook，检查结构、保留附件并说明实际执行状态 | Work、Code |
 | `knowledge-workspace` | 读写已绑定的 Obsidian 知识库时的分区、按标题取段与写入校验 | Work |
@@ -90,7 +90,7 @@ In Firefly 1.2.0, open **Skills → External marketplace** and select the firefl
 | `ai-cs-research` | AI and computer science research: checking papers and citations, comparing literature, designing and reproducing experiments, and evidence-backed writing | Work, Code |
 | `diagram` | When to hand-write an SVG study card instead of Mermaid, with colours, layout and render-side checks | Work, Code |
 | `document-reader-validation` | For a document with a clear reader: checks the reader can understand the facts or complete the steps from it | Work |
-| `frontend-design` | Design layouts, states and interactions for Firefly UI and verify rendering | Work, Code |
+| `firefly-frontend-design` | Design layouts, states and interactions for Firefly UI and verify rendering | Work, Code |
 | `general-learning` | General learning, worked examples and feedback on mistakes, question banks and papers from documents, adapted to the existing answer cards | Work |
 | `jupyter-notebook` | Creating and editing experiment or tutorial notebooks: checks structure, keeps attachments and reports what actually ran | Work, Code |
 | `knowledge-workspace` | Reading and writing a bound Obsidian vault: areas, section reads by heading and write checks | Work |
