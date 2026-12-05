@@ -8,21 +8,5 @@
     "description": "Skills for Firefly, reviewed and kept as plain instructions and references.",
     "version": "1.0.0"
   },
-  "plugins": [
-    {
-      "name": "firefly-skills",
-      "description": "All Skills in this repository.",
-      "source": "./",
-      "strict": false,
-      "skills": [
-        "./skills/ai-cs-research",
-        "./skills/diagram",
-        "./skills/document-reader-validation",
-        "./skills/general-learning",
-        "./skills/jupyter-notebook",
-        "./skills/knowledge-workspace",
-        "./skills/plugin-development"
-      ]
-    }
-  ]
+  "plugins": []
 }
