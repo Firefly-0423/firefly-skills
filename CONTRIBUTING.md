@@ -8,6 +8,10 @@
 4. 运行 `npm test` 和 `npm run catalog`，把更新后的 `.claude-plugin/marketplace.json` 一起提交。
 5. 发起 PR，按模板勾选自查项。CI 会在 Windows 和 Linux 上校验。
 
+## 验收证据
+
+新增 Skill 或改变触发、行为时，使用[验收模板](docs/validation/TEMPLATE.md)。最少给出正向、容易误触发和输入缺失三条用例。比较有无 Skill（改版可对照旧版），把实际结果和未运行项分开。静态校验通过不代表已在 Firefly 安装、触发或产生预期结果。可先看[现有样例](docs/validation/behavior-cases.md)。
+
 ## 审核标准
 
 - **只写说明，不带程序**：Skill 是给流萤的指引，不接受可执行文件、脚本或下载并执行的内容。
@@ -23,5 +27,7 @@
 3. Name the maintainer and sources in `NOTICE.md` and include a `LICENSE`.
 4. Run `npm test` and `npm run catalog`, and commit the regenerated `.claude-plugin/marketplace.json`.
 5. Open a PR and complete the checklist. CI validates on Windows and Linux.
+
+For new Skills and trigger or behavior changes, use the [validation template](docs/validation/TEMPLATE.md). Cover a positive trigger, a near miss, and missing input. Compare against no Skill or the previous version. Record static checks, behavior comparison and real host verification separately; mark anything not performed. See [replayable cases](docs/validation/behavior-cases.md).
 
 Review rules: instructions only (no executables or scripts), never ask to skip approvals or widen permissions, an accurate description, a clear license with upstream notices kept, and a version bump for every change.
