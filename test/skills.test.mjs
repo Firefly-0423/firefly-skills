@@ -21,10 +21,15 @@ async function fixture(files) {
 const skill = (front, body = "Steps.\n") => `---\n${front}\n---\n${body}`;
 const good = "name: demo\ndescription: When to use it.\nversion: 1.0.0\nmodes: [work]";
 
-test("every Skill in the repository passes validation", async () => {
-  const skills = await readSkills(repoRoot);
-  assert.ok(skills.length > 0);
-  for (const item of skills) assert.ok(item.files.includes("SKILL.md") && item.files.includes("LICENSE"), item.id);
+test("a fresh baseline without skills/ has a valid empty catalog", async () => {
+  const root = await fixture({});
+  assert.deepEqual(await readSkills(root), []);
+  assert.deepEqual(JSON.parse(await buildCatalog(root)).plugins, []);
+});
+
+test("a non-directory skills path is an error, not an empty catalog", async () => {
+  const root = await fixture({ skills: "not a directory" });
+  await assert.rejects(buildCatalog(root), { code: "ENOTDIR" });
 });
 
 test("the committed catalog matches skills/", async () => {
@@ -43,8 +48,8 @@ test("the repository root has no plugin component paths", async () => {
 });
 
 test("a valid Skill reads back its id, version and modes", async () => {
-  const root = await fixture({ "demo/SKILL.md": skill(good), "demo/LICENSE": "MIT" });
-  assert.deepEqual(await readSkill(root, "demo"), { id: "demo", description: "When to use it.", version: "1.0.0", modes: ["work"], files: ["LICENSE", "SKILL.md"] });
+  const root = await fixture({ "demo/SKILL.md": skill(good), "demo/LICENSE": "MIT", "demo/NOTICE.md": "Source notice." });
+  assert.deepEqual(await readSkill(root, "demo"), { id: "demo", description: "When to use it.", version: "1.0.0", modes: ["work"], files: ["LICENSE", "NOTICE.md", "SKILL.md"] });
 });
 
 for (const [name, front, code] of [
@@ -57,7 +62,7 @@ for (const [name, front, code] of [
   ["duplicate keys", `${good}\nname: demo`, "FRONTMATTER_INVALID"],
 ]) {
   test(`rejects ${name}`, async () => {
-    const root = await fixture({ "demo/SKILL.md": skill(front), "demo/LICENSE": "MIT" });
+    const root = await fixture({ "demo/SKILL.md": skill(front), "demo/LICENSE": "MIT", "demo/NOTICE.md": "Source notice." });
     await assert.rejects(readSkill(root, "demo"), { code });
   });
 }
@@ -67,15 +72,20 @@ test("rejects a Skill without a license", async () => {
   await assert.rejects(readSkill(root, "demo"), { code: "FILE_MISSING" });
 });
 
+test("rejects a Skill without a contribution notice", async () => {
+  const root = await fixture({ "demo/SKILL.md": skill(good), "demo/LICENSE": "MIT" });
+  await assert.rejects(readSkill(root, "demo"), { code: "FILE_MISSING" });
+});
+
 test("rejects executables and oversized files", async () => {
-  const exe = await fixture({ "demo/SKILL.md": skill(good), "demo/LICENSE": "MIT", "demo/tools/run.ps1": "Remove-Item" });
+  const exe = await fixture({ "demo/SKILL.md": skill(good), "demo/LICENSE": "MIT", "demo/NOTICE.md": "Source notice.", "demo/tools/run.ps1": "Remove-Item" });
   await assert.rejects(readSkill(exe, "demo"), { code: "EXECUTABLE_FORBIDDEN" });
-  const big = await fixture({ "demo/SKILL.md": skill(good), "demo/LICENSE": "MIT", "demo/references/huge.md": "x".repeat(512 * 1024 + 1) });
+  const big = await fixture({ "demo/SKILL.md": skill(good), "demo/LICENSE": "MIT", "demo/NOTICE.md": "Source notice.", "demo/references/huge.md": "x".repeat(512 * 1024 + 1) });
   await assert.rejects(readSkill(big, "demo"), { code: "FILE_TOO_LARGE" });
 });
 
 test("rejects an empty body and an id that is not kebab-case", async () => {
-  const empty = await fixture({ "demo/SKILL.md": skill(good, "\n"), "demo/LICENSE": "MIT" });
+  const empty = await fixture({ "demo/SKILL.md": skill(good, "\n"), "demo/LICENSE": "MIT", "demo/NOTICE.md": "Source notice." });
   await assert.rejects(readSkill(empty, "demo"), { code: "BODY_EMPTY" });
   await assert.rejects(readSkill(empty, "Demo_Skill"), { code: "ID_INVALID" });
 });
@@ -85,6 +95,7 @@ test("new-skill scaffolds a Skill that passes validation and refuses to overwrit
   await createSkill(root, "trip-planner", 2027);
   const read = await readSkill(path.join(root, "skills"), "trip-planner");
   assert.equal(read.version, "0.1.0");
+  assert.deepEqual(JSON.parse(await buildCatalog(root)).plugins[0].skills, ["./skills/trip-planner"]);
   assert.match(await fs.readFile(path.join(root, "skills/trip-planner/LICENSE"), "utf8"), /Copyright \(c\) 2027 Firefly-0423/);
   await assert.rejects(createSkill(root, "trip-planner"), /already exists/);
   await assert.rejects(createSkill(root, "Trip Planner"), /lowercase/);
