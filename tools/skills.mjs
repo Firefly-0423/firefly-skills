@@ -64,7 +64,7 @@ export async function readSkill(skillsRoot, id) {
   const root = path.join(skillsRoot, id);
   const files = await listFiles(root, id);
   const names = new Set(files.map(file => file.path));
-  for (const required of ["SKILL.md", "LICENSE"]) if (!names.has(required)) throw new SkillError(id, "FILE_MISSING", required);
+  for (const required of ["SKILL.md", "LICENSE", "NOTICE.md"]) if (!names.has(required)) throw new SkillError(id, "FILE_MISSING", required);
   if (files.length > LIMITS.files) throw new SkillError(id, "TOO_MANY_FILES");
   let total = 0;
   for (const file of files) {
@@ -95,7 +95,11 @@ export async function readSkill(skillsRoot, id) {
 /** All Skills in the repository, sorted by id. */
 export async function readSkills(repoRoot) {
   const skillsRoot = path.join(repoRoot, "skills");
-  const entries = await fs.readdir(skillsRoot, { withFileTypes: true });
+  const entries = await fs.readdir(skillsRoot, { withFileTypes: true }).catch(error => {
+    // Git omits empty directories; a fresh contribution baseline has no skills/ yet.
+    if (error.code === "ENOENT") return [];
+    throw error;
+  });
   const ids = entries.filter(entry => entry.isDirectory()).map(entry => entry.name).sort();
   const stray = entries.filter(entry => !entry.isDirectory()).map(entry => entry.name);
   if (stray.length) throw new SkillError("skills", "STRAY_FILES", stray.join(", "));

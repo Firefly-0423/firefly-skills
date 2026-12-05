@@ -13,7 +13,8 @@ export async function buildCatalog(repoRoot) {
     name: "firefly-skills",
     owner: { name: "Firefly-0423", url: "https://github.com/Firefly-0423" },
     metadata: { description: "Skills for Firefly, reviewed and kept as plain instructions and references.", version: "1.0.0" },
-    plugins: [{
+    // An entry with skills: [] is invalid in Firefly 1.2.1; omit the bundle until the first Skill exists.
+    plugins: skills.length === 0 ? [] : [{
       name: "firefly-skills",
       description: "All Skills in this repository.",
       source: "./",
