@@ -2,13 +2,13 @@
 
 # Firefly Skills
 
-[Firefly](https://github.com/Firefly-0423/Firefly-Agent) 的 Skills 市场：教流萤做某类事情的说明与参考资料，以及校验它们的工具。
+[Firefly](https://github.com/Firefly-0423/Firefly-Agent) 的 Skills 市场。本 README 以 Firefly 1.2.0 为文档起点。仓库提供教流萤做某类事情的说明与参考资料，以及校验工具。
 
 Skill 只有文字和参考文件，不含可执行程序。它能用哪些工具、能不能写文件，始终由 Firefly 的权限与审批决定。
 
 ## 当前状态
 
-这是空白投稿基线：市场目录不收录任何 Skill，仓库保留贡献与验收规范、生成工具及 CI。旧内容可从 Git 历史查阅；本次整理不修改宿主审核规则、内置技能或已安装内容。
+这是空白投稿基线：市场目录不收录任何 Skill，仓库保留贡献与验收规范、生成工具及 CI。投稿时注明目标 Firefly 版本；市场安装、启用和触发以该版本的实测结果为准。
 
 ## 写一个 Skill
 
@@ -19,6 +19,7 @@ npm ci
 npm run new-skill example-skill  # 生成 skills/example-skill/
 npm test                         # 校验全部 Skills
 npm run catalog                  # 更新 .claude-plugin/marketplace.json
+npm run check                    # 核对已生成的市场目录
 ```
 
 每个 Skill 放在 `skills/<id>/`：`SKILL.md`、`LICENSE`、`NOTICE.md`，可选 `references/`。目录文件 `.claude-plugin/marketplace.json` 与 anthropics/skills 的格式相同。`SKILL.md` 开头的 frontmatter：
@@ -33,7 +34,7 @@ effectKind: read            # 可选：read / mutation / verification / external
 ---
 ```
 
-投稿流程和审核标准见 [CONTRIBUTING.md](./CONTRIBUTING.md)。
+投稿流程与验收见 [贡献指南](./CONTRIBUTING.md) 和 [验收模板](./docs/validation/TEMPLATE.md)。
 
 ## 校验规则
 
@@ -51,13 +52,13 @@ effectKind: read            # 可选：read / mutation / verification / external
 
 # Firefly Skills
 
-The Skills market for [Firefly](https://github.com/Firefly-0423/Firefly-Agent): instructions and references that teach Firefly a kind of task, plus the tooling that validates them.
+The Skills marketplace for [Firefly](https://github.com/Firefly-0423/Firefly-Agent). This guide starts at Firefly 1.2.0 and covers task instructions, references, and the tools used to validate them.
 
 A Skill is text and reference files only, never executables. Which tools it may use and whether it may write files is always decided by Firefly's permissions and approvals.
 
 ## Current status
 
-This is an empty contribution baseline. The marketplace lists no Skills. The contribution and verification rules, scaffolding, and CI remain. Older content is available in Git history; this repository does not change host reviews, built-in Skills, or local installations.
+This is an empty contribution baseline. The marketplace lists no Skills. The contribution and verification rules, scaffolding, and CI remain. State the exact target Firefly version and verify marketplace installation, activation, and triggering on that version.
 
 ## Write a Skill
 
@@ -68,6 +69,7 @@ npm ci
 npm run new-skill example-skill  # creates skills/example-skill/
 npm test                         # validates every Skill
 npm run catalog                  # updates .claude-plugin/marketplace.json
+npm run check                    # checks the generated catalog
 ```
 
 Each Skill lives in `skills/<id>/` with `SKILL.md`, `LICENSE`, `NOTICE.md` and optional `references/`. The catalog `.claude-plugin/marketplace.json` uses the anthropics/skills format. The frontmatter of `SKILL.md`:
@@ -82,7 +84,7 @@ effectKind: read            # optional: read / mutation / verification / externa
 ---
 ```
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md) for how to submit and how Skills are reviewed.
+See the [contribution guide](./CONTRIBUTING.md) and [validation template](./docs/validation/TEMPLATE.md).
 
 ## Validation
 
