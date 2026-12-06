@@ -18,10 +18,12 @@
         "./skills/ai-cs-research",
         "./skills/diagram",
         "./skills/document-reader-validation",
+        "./skills/firefly-frontend-design",
         "./skills/general-learning",
         "./skills/jupyter-notebook",
         "./skills/knowledge-workspace",
-        "./skills/plugin-development"
+        "./skills/plugin-development",
+        "./skills/skill-authoring"
       ]
     }
   ]

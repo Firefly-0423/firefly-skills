@@ -22,10 +22,12 @@ Skill 只有文字和参考文件，不含可执行程序。它能用哪些工�
 | `ai-cs-research` | AI／计算机科研：论文与引用核验、文献比较、实验设计与复现，以及证据驱动写作 | Work、Code |
 | `diagram` | 何时手写 SVG 学习卡片而非 Mermaid，配色、排版与渲染端校验 | Work、Code |
 | `document-reader-validation` | 文档面向明确读者时，核对读者能否据此理解事实或完成操作 | Work |
+| `firefly-frontend-design` | 为 Firefly 页面与插件 UI 设计布局、状态和交互，并核对实际渲染 | Work、Code |
 | `general-learning` | 通用学习、例题与错因反馈、文档题库和组卷，以及现有作答面板的适配 | Work |
 | `jupyter-notebook` | 创建和编辑实验／教程 Notebook，检查结构、保留附件并说明实际执行状态 | Work、Code |
 | `knowledge-workspace` | 读写已绑定的 Obsidian 知识库时的分区、按标题取段与写入校验 | Work |
 | `plugin-development` | 为 Firefly 1.2.0 开发或迁移插件：新版 SDK、权限、.ffplugin 与验收 | Work、Code |
+| `skill-authoring` | 编写、改版和验收 Firefly Skill，分开记录触发、对照与安装 | Work、Code |
 
 ## 写一个 Skill
 
@@ -55,7 +57,7 @@ effectKind: read            # 可选：read / mutation / verification / external
 ## 校验规则
 
 - `name` 与文件夹同名，描述非空且不超过 1024 字，版本号符合 SemVer，`modes` 与 `effectKind` 只能取 Firefly 认识的值。
-- 必须带 `LICENSE`；不允许符号链接、可执行文件或脚本（`.exe`、`.ps1`、`.bat` 等），单个文件不超过 512 KB，整个 Skill 不超过 4 MB。
+- 必须带 `LICENSE` 和 `NOTICE.md`；不允许符号链接、可执行文件或脚本（`.exe`、`.ps1`、`.bat` 等），单个文件不超过 512 KB，整个 Skill 不超过 4 MB。
 - CI 在 Windows 和 Linux 上运行校验，并核对目录文件与 `skills/` 一致。
 
 ## 许可
@@ -88,10 +90,12 @@ In Firefly 1.2.0, open **Skills → External marketplace** and select the firefl
 | `ai-cs-research` | AI and computer science research: checking papers and citations, comparing literature, designing and reproducing experiments, and evidence-backed writing | Work, Code |
 | `diagram` | When to hand-write an SVG study card instead of Mermaid, with colours, layout and render-side checks | Work, Code |
 | `document-reader-validation` | For a document with a clear reader: checks the reader can understand the facts or complete the steps from it | Work |
+| `firefly-frontend-design` | Design layouts, states and interactions for Firefly UI and verify rendering | Work, Code |
 | `general-learning` | General learning, worked examples and feedback on mistakes, question banks and papers from documents, adapted to the existing answer cards | Work |
 | `jupyter-notebook` | Creating and editing experiment or tutorial notebooks: checks structure, keeps attachments and reports what actually ran | Work, Code |
 | `knowledge-workspace` | Reading and writing a bound Obsidian vault: areas, section reads by heading and write checks | Work |
 | `plugin-development` | Developing or migrating Firefly 1.2.0 plugins: SDK, permissions, .ffplugin packages and verification | Work, Code |
+| `skill-authoring` | Author, revise and evaluate Firefly Skills, with separate trigger, comparison and install evidence | Work, Code |
 
 ## Write a Skill
 
@@ -121,7 +125,7 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) for how to submit and how Skills are re
 ## Validation
 
 - `name` matches the folder, the description is non-empty and at most 1024 characters, the version is SemVer, and `modes` and `effectKind` use only values Firefly knows.
-- A `LICENSE` is required; no symlinks, executables or scripts (`.exe`, `.ps1`, `.bat` and so on); files up to 512 KB and a Skill up to 4 MB.
+- `LICENSE` and `NOTICE.md` are required; no symlinks, executables or scripts (`.exe`, `.ps1`, `.bat` and so on); files up to 512 KB and a Skill up to 4 MB.
 - CI validates on Windows and Linux and checks the catalog against `skills/`.
 
 ## License

@@ -1,5 +1,4 @@
-// Reads and validates the Skills under skills/. The rules mirror what the Firefly host accepts, so a Skill that
-// passes here loads in the app without changes.
+// Validates the repository rules for Skills under skills/. Passing is not proof of host installation or behavior.
 import fs from "node:fs/promises";
 import path from "node:path";
 import { parse } from "yaml";
@@ -64,7 +63,7 @@ export async function readSkill(skillsRoot, id) {
   const root = path.join(skillsRoot, id);
   const files = await listFiles(root, id);
   const names = new Set(files.map(file => file.path));
-  for (const required of ["SKILL.md", "LICENSE"]) if (!names.has(required)) throw new SkillError(id, "FILE_MISSING", required);
+  for (const required of ["SKILL.md", "LICENSE", "NOTICE.md"]) if (!names.has(required)) throw new SkillError(id, "FILE_MISSING", required);
   if (files.length > LIMITS.files) throw new SkillError(id, "TOO_MANY_FILES");
   let total = 0;
   for (const file of files) {
