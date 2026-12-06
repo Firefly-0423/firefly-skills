@@ -10,7 +10,10 @@ import { createSkill } from "../tools/new-skill.mjs";
 
 const repoRoot = fileURLToPath(new URL("../", import.meta.url));
 
-async function fixture(files) {
+async function fixture(files, { includeNotice = true } = {}) {
+  if (includeNotice && Object.keys(files).some(name => name.startsWith("demo/"))) {
+    files = { "demo/NOTICE.md": "Maintainer: Firefly-0423\n", ...files };
+  }
   const root = await fs.mkdtemp(path.join(os.tmpdir(), "firefly-skills-"));
   for (const [name, content] of Object.entries(files)) {
     await fs.mkdir(path.dirname(path.join(root, name)), { recursive: true });
@@ -24,7 +27,7 @@ const good = "name: demo\ndescription: When to use it.\nversion: 1.0.0\nmodes: [
 test("every Skill in the repository passes validation", async () => {
   const skills = await readSkills(repoRoot);
   assert.ok(skills.length > 0);
-  for (const item of skills) assert.ok(item.files.includes("SKILL.md") && item.files.includes("LICENSE"), item.id);
+  for (const item of skills) assert.ok(["SKILL.md", "LICENSE", "NOTICE.md"].every(file => item.files.includes(file)), item.id);
 });
 
 test("the committed catalog matches skills/", async () => {
@@ -44,7 +47,7 @@ test("the repository root has no plugin component paths", async () => {
 
 test("a valid Skill reads back its id, version and modes", async () => {
   const root = await fixture({ "demo/SKILL.md": skill(good), "demo/LICENSE": "MIT" });
-  assert.deepEqual(await readSkill(root, "demo"), { id: "demo", description: "When to use it.", version: "1.0.0", modes: ["work"], files: ["LICENSE", "SKILL.md"] });
+  assert.deepEqual(await readSkill(root, "demo"), { id: "demo", description: "When to use it.", version: "1.0.0", modes: ["work"], files: ["LICENSE", "NOTICE.md", "SKILL.md"] });
 });
 
 for (const [name, front, code] of [
@@ -65,6 +68,11 @@ for (const [name, front, code] of [
 test("rejects a Skill without a license", async () => {
   const root = await fixture({ "demo/SKILL.md": skill(good) });
   await assert.rejects(readSkill(root, "demo"), { code: "FILE_MISSING" });
+});
+
+test("rejects a Skill without a notice", async () => {
+  const root = await fixture({ "demo/SKILL.md": skill(good), "demo/LICENSE": "MIT" }, { includeNotice: false });
+  await assert.rejects(readSkill(root, "demo"), { code: "FILE_MISSING", message: /NOTICE\.md/ });
 });
 
 test("rejects executables and oversized files", async () => {
