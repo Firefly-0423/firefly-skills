@@ -1,5 +1,4 @@
-// Reads and validates the Skills under skills/. The rules mirror what the Firefly host accepts, so a Skill that
-// passes here loads in the app without changes.
+// Validates the repository rules for Skills under skills/. Passing is not proof of host installation or behavior.
 import fs from "node:fs/promises";
 import path from "node:path";
 import { parse } from "yaml";
