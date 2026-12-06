@@ -94,7 +94,11 @@ export async function readSkill(skillsRoot, id) {
 /** All Skills in the repository, sorted by id. */
 export async function readSkills(repoRoot) {
   const skillsRoot = path.join(repoRoot, "skills");
-  const entries = await fs.readdir(skillsRoot, { withFileTypes: true });
+  const entries = await fs.readdir(skillsRoot, { withFileTypes: true }).catch(error => {
+    // Git omits empty directories; a fresh contribution baseline has no skills/ yet.
+    if (error.code === "ENOENT") return [];
+    throw error;
+  });
   const ids = entries.filter(entry => entry.isDirectory()).map(entry => entry.name).sort();
   const stray = entries.filter(entry => !entry.isDirectory()).map(entry => entry.name);
   if (stray.length) throw new SkillError("skills", "STRAY_FILES", stray.join(", "));

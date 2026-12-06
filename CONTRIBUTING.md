@@ -15,7 +15,7 @@
 
 ## 3. 四种状态分别记录
 
-新增 Skill 或改变触发、行为时，使用[验收模板](docs/validation/TEMPLATE.md)，可参考[可重放样例](docs/validation/behavior-cases.md)。记录正例、近似反例和缺少输入的情况，区别实际结果和未验证项。
+新增 Skill 或改变触发、行为时，使用[验收模板](docs/validation/TEMPLATE.md)，区分实际结果与未验证项。
 
 | 状态 | 至少提供的证据 |
 | --- | --- |
@@ -26,11 +26,11 @@
 
 用新会话测试自动选择，手动点名加载单独记录。发版前查 [1.2.1 的固定审查表](https://github.com/Firefly-0423/Firefly-Agent/blob/v1.2.1/src/main/knowledge/skills/external-reviews.ts) 和 [内置清单](https://github.com/Firefly-0423/Firefly-Agent/blob/v1.2.1/vendor/firefly-skills/skills-manifest.json)；不绕过市场审核，不把同名内置版误当新版本。
 
-## 4. 收录与退役
+## 4. 新目录与旧版本
 
-不预设保留任何旧 Skill。清空目录或重新收录走独立 PR，保留贡献规范、验收模板和历史记录；空市场清单应使用顶层 `plugins: []`，不要放空技能占位包。重新收录按上述接入与验收标准逐项审核。
+当前仓库目录从零开始，不继承任何历史 Skill，也不复用旧 ID。退役内容仍可从 Git 历史查阅，并保留原提交上的许可证和归属说明。其他仓库的宿主内置 Skill、固定审核记录以及用户机器上已安装的 Skill 不由本目录管理。
 
-此贡献指南不改变当前市场或用户已装内容。旧宿主可能从审查表[补回不在当前目录里的条目](https://github.com/Firefly-0423/Firefly-Agent/blob/v1.2.1/src/main/knowledge/skills/external-service.ts#L425-L439)，从新目录去掉不等于旧机器立即下架或卸载。
+Firefly 1.2.1 可能从其审查表[补回不在当前目录里的历史条目](https://github.com/Firefly-0423/Firefly-Agent/blob/v1.2.1/src/main/knowledge/skills/external-service.ts#L425-L439)；空目录不等于旧宿主不会展示历史审核版本，也不会自动卸载现有安装。
 
 ## 5. GitHub 参考
 
@@ -44,4 +44,4 @@
 
 A Skill guides existing capabilities; it does not add tools. Define an actual user task, a near miss, the target host/modes/tools and an observable improvement over a built-in or existing Skill. Keep instructions compact, use one-hop references, and never widen permissions. Document pinned upstream sources and file-level licenses in `NOTICE.md`, and include `LICENSE`.
 
-On Node.js 24, run `npm ci`, `npm test`, `npm run catalog` when listings change, and `npm run check`. Use a ready-for-review PR against `main`. Report catalog/CI, pinned host review, installation/activation, and behavior evidence separately. Use the [validation template](docs/validation/TEMPLATE.md) for new Skills and trigger or behavior changes. Preserve reviewed history and existing installations when retiring a listing. A standards-only catalog has no placeholder bundle; use top-level `plugins: []`.
+On Node.js 24, run `npm ci`, `npm test`, `npm run catalog` when listings change, and `npm run check`. Use a ready-for-review PR against `main`. Report catalog/CI, pinned host review, installation/activation, and behavior evidence separately. Preserve reviewed history and existing installations when retiring a listing.
