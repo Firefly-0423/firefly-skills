@@ -45,3 +45,14 @@ Firefly 1.2.1 可能从其审查表[补回不在当前目录里的历史条目](
 A Skill guides existing capabilities; it does not add tools. Define an actual user task, a near miss, the target host/modes/tools and an observable improvement over a built-in or existing Skill. Keep instructions compact, use one-hop references, and never widen permissions. Document pinned upstream sources and file-level licenses in `NOTICE.md`, and include `LICENSE`.
 
 On Node.js 24, run `npm ci`, `npm test`, `npm run catalog` when listings change, and `npm run check`. Use a ready-for-review PR against `main`. Report catalog/CI, pinned host review, installation/activation, and behavior evidence separately. Preserve reviewed history and existing installations when retiring a listing.
+
+## P2-4 投稿与兼容检查（本地及 CI）
+
+- `SKILL.md` 整份文件（包括 YAML、换行、正文）最多 **5000 tokens**；使用锁定的 `gpt-tokenizer@3.4.0 / o200k_base` 按普通文本计算，不使用字符数估算。三阶披露中的运行期总预算 25,000 由宿主负责，不是每一层各 25,000。
+- 投稿包仅包含根部 `SKILL.md`、`LICENSE`、`NOTICE.md` 及可选 `references/<name>.md|.txt`。不接受深层目录、嵌套 `SKILL.md`、二进制文件、可执行模式、链接或脚本。CI 作者校验用的 `tools/` 不属于 Skill 包。保留既有 512 KiB/文件、4 MiB/Skill 和最多 200 个文件的限制。
+- `recommendedPlugins` 可省略；如填写，只能是最多 32 个不重复的正式插件反向域名 ID。推荐不安装、不启用、不授权。`minHostVersion` 可省略；填单个完整 SemVer，不填范围。旧宿主可能拒绝含新字段的清单；为旧版保留可用且确实兼容的旧工件，不删去真实版本下限，发布前在目标宿主核验。市场目录格式不随这两个字段变化。
+- [plugin-development 作者模板](docs/authoring/plugin-development/SKILL.md) 在市场外独立维护；`npm test` 与 `npm run check` 均验证它；不要复制到市场来通过校验。
+
+**旧读者与扩展读者分流。** 固定旧目录 `.claude-plugin/marketplace.json` 只登记旧原生元数据形状可辨识的条目；含 `recommendedPlugins`（即使为空）或 `minHostVersion` 的文件绝不进入旧目录。新目录 `.claude-plugin/marketplace.p2.json` 是本地显式 opt-in 的投影，默认生产来源不变。如同一 slug 要同时支持两代宿主，旧的原文和来源留在 `skills/<id>`，把新稿放入 `p2-skills/<id>`（现代投影优先该路径）；不能把旧包路径原文覆盖后宣称兼容。路径改变仍须按目标宿主重新核验来源、提交与包字节。能在目录里看到仅表示候选，**不是**已获许可或已安装。
+
+本地复核原版：`node tools/verify-legacy-reader.mjs <含 v1.2.2 Git 对象与对应依赖的 Firefly-Agent checkout>`。该程序从固定标签提交读取未经改动的旧发现、声明核对及内容审阅代码，只替换离线测试传输，不运行 Electron 或使用任何真实用户数据。
