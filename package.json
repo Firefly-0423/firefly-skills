@@ -16,6 +16,7 @@
     "new-skill": "node tools/new-skill.mjs"
   },
   "dependencies": {
+    "gpt-tokenizer": "3.4.0",
     "yaml": "2.8.1"
   }
 }
